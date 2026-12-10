@@ -1,0 +1,19 @@
+[Unit]
+Description=AstroHub server (sequencer + web interface)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=astrohub
+Group=astrohub
+WorkingDirectory=/opt/astrohub
+EnvironmentFile=/etc/default/astrohub
+ExecStart=/opt/astrohub/astrohub-server
+Restart=always
+# indiserver and the drivers run as children of this service and stop with it.
+KillMode=control-group
+RestartSec=3
+# The night must survive a crash: systemd restarts the server, clients reconnect by themselves.
+
+[Install]
+WantedBy=multi-user.target

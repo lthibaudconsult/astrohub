@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>AstroHub.Equipment.Indi</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AstroHub.Equipment.Abstractions\AstroHub.Equipment.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>AstroHub.Sequencer.Items</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AstroHub.Sequencer.Core\AstroHub.Sequencer.Core.csproj" />
+    <ProjectReference Include="..\AstroHub.Equipment.Abstractions\AstroHub.Equipment.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

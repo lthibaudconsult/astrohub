@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>astrohub</AssemblyName>
+    <RootNamespace>AstroHub.Cli</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AstroHub.Sequencer.Core\AstroHub.Sequencer.Core.csproj" />
+    <ProjectReference Include="..\AstroHub.Sequencer.Items\AstroHub.Sequencer.Items.csproj" />
+    <ProjectReference Include="..\AstroHub.Equipment.Indi\AstroHub.Equipment.Indi.csproj" />
+  </ItemGroup>
+</Project>

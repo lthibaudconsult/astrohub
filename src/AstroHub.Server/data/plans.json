@@ -1,0 +1,51 @@
+{
+  "activeId": "87d02bcf",
+  "plans": [
+    {
+      "id": "87d02bcf",
+      "name": "Plan de la nuit",
+      "startMode": "now",
+      "startTime": "21:30",
+      "endMode": "dawn",
+      "endTime": "05:00",
+      "cool": false,
+      "coolTemperature": -10,
+      "warmAtEnd": true,
+      "parkAtEnd": true,
+      "flats": {
+        "enabled": false,
+        "brightness": 128,
+        "exposure": 1,
+        "count": 20
+      },
+      "targets": [
+        {
+          "id": "9ac9868b",
+          "name": "M 31 \u00B7 Andromeda",
+          "catalog": "M 31 \u00B7 NGC 224",
+          "raDeg": 10.6847,
+          "decDeg": 41.2687,
+          "enabled": true,
+          "slew": true,
+          "window": {
+            "mode": "altitude",
+            "start": "21:00",
+            "end": "02:00",
+            "minAltitude": 30
+          },
+          "order": "sequential",
+          "groups": [
+            {
+              "filter": "L",
+              "exposure": 120,
+              "count": 20,
+              "gain": null,
+              "binning": 1,
+              "type": "LIGHT"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

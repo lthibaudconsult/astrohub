@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0D13">
+<title>AstroHub</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+  <nav class="nav" aria-label="Navigation principale">
+    <div class="logo" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+    </div>
+    <a href="#now" data-view="now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Maintenant</a>
+    <a href="#plan" data-view="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg>Plan</a>
+    <a href="#sky" data-view="sky"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 9l1 1M15 7l.5.5M16 14l1 1M10 15l.5.5"/></svg>Ciel</a>
+    <a href="#gear" data-view="gear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M5 12H3M21 12h-2"/><circle cx="12" cy="12" r="5"/></svg>Équipement</a>
+    <a href="#log" data-view="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6"/></svg>Journal</a>
+    <div class="grow"></div>
+    <button class="redmode" id="redmode" aria-pressed="false" aria-label="Mode nuit rouge">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    </button>
+  </nav>
+
+  <div class="main">
+    <header class="top">
+      <div class="title">
+        <strong id="seqName">AstroHub</strong>
+        <span id="seqSub" class="muted small">Connexion au serveur…</span>
+      </div>
+      <div class="grow"></div>
+      <span class="pill" id="conn"><span class="dot"></span><span id="connText">hors ligne</span></span>
+      <span class="clock mono" id="clock">--:--</span>
+    </header>
+
+    <div id="banner" class="banner" role="status" hidden></div>
+
+    <!-- MAINTENANT -->
+    <section class="view now" data-view="now">
+      <div class="col left">
+        <div class="card">
+          <div class="row between"><span class="label">En cours</span><span class="muted small">durée prévue <b class="mono" id="eta">—</b></span></div>
+          <div class="current" id="curName">Prêt</div>
+          <div class="muted" id="curDetail">Aucune séquence en cours</div>
+          <div class="progress"><div id="expBar"></div></div>
+          <div class="row between small muted"><span id="expText">—</span><span id="expPct"></span></div>
+        </div>
+        <div class="card grow scroll">
+          <span class="label">Séquence</span>
+          <ol class="plan" id="planList"></ol>
+        </div>
+      </div>
+      <div class="col center">
+        <div class="viewer">
+          <img id="image" alt="Dernière image" hidden>
+          <div class="empty" id="imageEmpty">Pas encore d'image. Prenez un aperçu ou lancez un plan.</div>
+          <div class="chips"><span class="chip" id="imgInfo" hidden></span></div>
+          <div class="busy" id="busy" hidden>Pose en cours…</div>
+        </div>
+        <div class="point" id="pointPanel">
+          <div class="row between wrap gap">
+            <div class="tgt"><span class="label">Cible</span> <b id="tgtName">—</b> <span class="mono small" id="tgtCoord"></span></div>
+            <button class="btn small-btn" id="tgtPick">Catalogue</button>
+          </div>
+          <div class="row gap wrap">
+            <button class="btn" id="solveBtn">Résoudre</button>
+            <button class="btn primary" id="centerBtn">GoTo &amp; centrer</button>
+            <span class="muted small" id="solveInfo"></span>
+          </div>
+        </div>
+        <div class="actions">
+          <div class="preview">
+            <label for="pvSec" class="small muted">Aperçu</label>
+            <select id="pvRole" aria-label="Caméra"></select>
+            <select id="pvSec" aria-label="Durée"><option value="1">1 s</option><option value="2" selected>2 s</option><option value="5">5 s</option><option value="10">10 s</option><option value="30">30 s</option></select>
+            <button class="btn" id="pvBtn">Prendre</button>
+          </div>
+          <div class="grow"></div>
+          <button class="btn primary big" id="startBtn">Démarrer</button>
+          <button class="btn danger big" id="stopBtn" hidden>Arrêter</button>
+        </div>
+      </div>
+      <div class="col right">
+        <div class="card">
+          <span class="label">Équipement</span>
+          <ul class="devices" id="devList"></ul>
+          <a class="small" href="#gear">Configurer l'équipement</a>
+        </div>
+        <div class="card grow scroll">
+          <span class="label">Derniers événements</span>
+          <ul class="events" id="miniLog"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAN -->
+    <section class="view plan-view" data-view="plan" hidden>
+      <div id="planRoot" class="plan-root"></div>
+    </section>
+
+    <!-- CIEL -->
+    <section class="view sky-view" data-view="sky" hidden>
+      <div class="sky-wrap" id="skyWrap">
+        <canvas id="skyCanvas" aria-label="Carte du ciel interactive : glisser pour se déplacer, molette ou pincement pour zoomer, toucher un objet pour le sélectionner" role="img"></canvas>
+        <div class="sky-top">
+          <input id="skySearch" type="search" placeholder="Aller à… (M31, Véga, NGC 7000)" aria-label="Rechercher un objet">
+          <button class="btn" id="skyPicker">Catalogue</button>
+          <button class="btn" id="skyMount">Monture</button>
+          <button class="btn" id="skyZenith">Zénith</button>
+        </div>
+        <div class="sky-side">
+          <button class="btn icon" id="skyZoomIn" aria-label="Zoomer">+</button>
+          <button class="btn icon" id="skyZoomOut" aria-label="Dézoomer">−</button>
+        </div>
+        <div class="sky-bottom">
+          <div class="row gap wrap">
+            <label class="toggle"><input type="checkbox" id="skyConst" checked> Constellations</label>
+            <label class="toggle"><input type="checkbox" id="skyDso" checked> Ciel profond</label>
+            <label class="toggle"><input type="checkbox" id="skyGrid" checked> Grille</label>
+            <span class="muted small" id="skyFov"></span>
+          </div>
+          <div class="row gap">
+            <button class="btn small-btn" id="skyNow">Maintenant</button>
+            <input type="range" id="skySlider" min="-6" max="12" step="0.25" value="0" aria-label="Décalage horaire">
+            <span class="small" id="skyTime"></span>
+          </div>
+        </div>
+        <div class="sky-card card" id="skyCard" hidden></div>
+      </div>
+    </section>
+
+    <!-- ÉQUIPEMENT -->
+    <section class="view gear-view" data-view="gear" hidden>
+      <div id="gearRoot" class="gear-root"></div>
+    </section>
+
+    <!-- JOURNAL -->
+    <section class="view log-view" data-view="log" hidden>
+      <div class="card grow scroll">
+        <span class="label">Journal de session</span>
+        <ul class="events full" id="fullLog"></ul>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="js/astro.js"></script>
+<script src="js/core.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/sky.js"></script>
+<script src="js/gear.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

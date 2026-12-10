@@ -1,0 +1,24 @@
+{
+  "mode": "sim",
+  "indiHost": "localhost",
+  "indiPort": 7624,
+  "manageIndiServer": false,
+  "observer": {
+    "name": "Mon site",
+    "latitude": 45.19,
+    "longitude": 5.72,
+    "elevation": 250
+  },
+  "roles": {
+    "Main": {
+      "driver": "indi_simulator_ccd",
+      "device": "CCD Simulator",
+      "isSet": true
+    },
+    "Mount": {
+      "driver": "indi_simulator_telescope",
+      "device": "Telescope Simulator",
+      "isSet": true
+    }
+  }
+}

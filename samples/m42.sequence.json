@@ -1,0 +1,74 @@
+{
+  "type": "Core.Sequential",
+  "attempts": 1,
+  "errorBehavior": "ContinueOnError",
+  "enabled": true,
+  "name": "Night plan",
+  "conditions": [],
+  "triggers": [],
+  "items": [
+    {
+      "type": "Core.Target",
+      "targetName": "M42",
+      "raHours": 5.5881,
+      "decDegrees": -5.3911,
+      "positionAngle": 0,
+      "attempts": 1,
+      "errorBehavior": "ContinueOnError",
+      "enabled": true,
+      "name": "M42",
+      "conditions": [],
+      "triggers": [],
+      "items": [
+        {
+          "type": "Items.SlewToTarget",
+          "inheritFromTarget": true,
+          "raHours": 0,
+          "decDegrees": 0,
+          "attempts": 2,
+          "errorBehavior": "SkipContainerOnError",
+          "enabled": true,
+          "name": "Slew to M42"
+        },
+        {
+          "type": "Core.Sequential",
+          "attempts": 1,
+          "errorBehavior": "ContinueOnError",
+          "enabled": true,
+          "name": "Imaging loop",
+          "conditions": [
+            {
+              "type": "Core.Loop",
+              "iterations": 2,
+              "name": "LoopCondition"
+            }
+          ],
+          "triggers": [],
+          "items": [
+            {
+              "type": "Items.TakeExposure",
+              "role": "Main",
+              "exposureSeconds": 2,
+              "count": 3,
+              "gain": null,
+              "binning": 1,
+              "imageType": "LIGHT",
+              "attempts": 1,
+              "errorBehavior": "ContinueOnError",
+              "enabled": true,
+              "name": "Lights 2 s"
+            },
+            {
+              "type": "Items.Wait",
+              "seconds": 1,
+              "attempts": 1,
+              "errorBehavior": "ContinueOnError",
+              "enabled": true,
+              "name": "Settle"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

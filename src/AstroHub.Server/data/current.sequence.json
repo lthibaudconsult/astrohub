@@ -1,0 +1,89 @@
+{
+  "type": "Core.Sequential",
+  "attempts": 1,
+  "errorBehavior": "ContinueOnError",
+  "enabled": true,
+  "name": "Plan de la nuit",
+  "conditions": [],
+  "triggers": [],
+  "items": [
+    {
+      "type": "Core.Sequential",
+      "attempts": 1,
+      "errorBehavior": "ContinueOnError",
+      "enabled": true,
+      "name": "Cibles",
+      "conditions": [
+        {
+          "type": "Core.StopAtTime",
+          "until": "06:23",
+          "name": "Fin du plan \u00E0 06:23"
+        }
+      ],
+      "triggers": [],
+      "items": [
+        {
+          "type": "Core.Target",
+          "targetName": "M 31 \u00B7 Andromeda",
+          "raHours": 0.7123133333333332,
+          "decDegrees": 41.2687,
+          "positionAngle": 0,
+          "attempts": 1,
+          "errorBehavior": "ContinueOnError",
+          "enabled": true,
+          "name": "M 31 \u00B7 Andromeda",
+          "conditions": [
+            {
+              "type": "Core.AltitudeAbove",
+              "minAltitude": 30,
+              "name": "Au-dessus de 30\u00B0"
+            }
+          ],
+          "triggers": [],
+          "items": [
+            {
+              "type": "Items.WaitForAltitude",
+              "minAltitude": 30,
+              "maxWaitHours": 12,
+              "attempts": 1,
+              "errorBehavior": "ContinueOnError",
+              "enabled": true,
+              "name": "Attendre 30\u00B0 d\u0027altitude"
+            },
+            {
+              "type": "Items.SlewToTarget",
+              "inheritFromTarget": true,
+              "raHours": 0,
+              "decDegrees": 0,
+              "attempts": 2,
+              "errorBehavior": "SkipContainerOnError",
+              "enabled": true,
+              "name": "GoTo M 31 \u00B7 Andromeda"
+            },
+            {
+              "type": "Items.TakeExposure",
+              "role": "Main",
+              "exposureSeconds": 120,
+              "count": 20,
+              "gain": null,
+              "binning": 1,
+              "imageType": "LIGHT",
+              "filter": "L",
+              "attempts": 1,
+              "errorBehavior": "ContinueOnError",
+              "enabled": true,
+              "name": "L \u00B7 20 \u00D7 120 s"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Items.ParkMount",
+      "attempts": 1,
+      "errorBehavior": "ContinueOnError",
+      "enabled": true,
+      "name": "Parquer la monture"
+    }
+  ]
+}

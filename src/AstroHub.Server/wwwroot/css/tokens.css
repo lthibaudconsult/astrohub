@@ -1,0 +1,42 @@
+/* Licensed under the Mozilla Public License 2.0.
+   Jetons « Pupitre ». Pas de rayon, d'ombre, de dégradé décoratif ni d'emoji : des filets, du texte, un accent. */
+:root {
+  --bg: #0b0b0a;
+  --surface: #0b0b0a;
+  --line: #2c2a25;
+  --line-strong: #5a564b;
+  --text: #e4dfd2;
+  --text-2: #a39d8d;
+  --text-off: #6f6a5e;
+  --accent: #f2a33a;
+  --on-accent: #0b0b0a;
+  --danger: #e5604f;
+  --ok: #9fc27a;
+
+  --font-label: 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif;
+  --font-data: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --touch: 44px;      /* zone tactile minimale */
+  --top-h: 44px;
+  --status-h: 36px;
+  --rail-w: 60px;
+  --gap: 8px;
+
+  color-scheme: dark;
+}
+
+/* Nuit rouge : rouge sur noir, filets sombres, cibles plus grandes pour les gants. */
+:root[data-night="red"] {
+  --bg: #000;
+  --surface: #000;
+  --line: #5c1d18;
+  --line-strong: #7a2620;
+  --text: #ff5a4d;
+  --text-2: #d9483d;  /* contraste 4,9:1 sur noir */
+  --text-off: #8a3129;
+  --accent: #ff5a4d;
+  --on-accent: #000;
+  --danger: #ff5a4d;
+  --ok: #ff5a4d;
+  --touch: 60px;
+}
